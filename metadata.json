@@ -1,0 +1,6 @@
+{
+  "name": "William疯狂8点",
+  "description": "一个功能完整、响应式布局的经典纸牌游戏《William疯狂8点》 (William Crazy Eights)。支持与智能AI对战，拥有流畅的动画和精美的视觉效果。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
