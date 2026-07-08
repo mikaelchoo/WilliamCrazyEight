@@ -1,20 +1,91 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🃏 William疯狂8点 (William Crazy Eights Pro)
 
-# Run and deploy your AI Studio app
+欢迎来到《William疯狂8点》！这是一个基于现代 Web 技术（React + Tailwind CSS + Vite）精心设计、交互流畅且功能完整的纸牌游戏。它融合了传统的“疯狂8点”经典规则与全新的高智能 AI 玩家对战、动态音效和华丽的卡牌动画效果，支持在手机与电脑双端完美响应。
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/a82ab724-dbfe-48d7-9b54-73b03081d0b4
+## 🌟 游戏亮点与特色
 
-## Run Locally
+*   **🎮 极致视觉与动效**：使用 `motion/react` (Framer Motion) 打造丝滑流畅的卡牌翻转、划入、缩放与打出效果，辅以细腻的绿色毛毡桌面视觉。
+*   **🤖 两种 AI 难度模式**：
+    *   **普通智能 AI (Normal)**：做出均衡合理的选牌出牌，适合新手娱乐。
+    *   **大师级狂暴 AI (Smart)**：运用战术思维，会智能计算手牌各花色占比，并将万能的“8点”存留到关键时刻作为王牌打出，极具挑战性！
+*   **🎵 纯 Web Audio API 动态音效**：纯前端算法合成的物理音效，支持发牌、摸牌、打牌、万能牌触发、胜利、失败等，无需任何外部音频资源，轻量顺畅。
+*   **👑 完美的万能8点规则**：随时允许出数字“8”修改当前主导花色，并自动调起专属的交互选择界面。
+*   **📊 战局控制台与实时日志**：右侧自带的“战局日志 (Game Logs)”将以极其专业的终端形式实时回放您与 AI 的每一次过招。
+*   **💾 数据持久化**：自动利用浏览器 LocalStorage 记录并累计历史总战绩与胜率。
 
-**Prerequisites:**  Node.js
+---
 
+## 📜 核心游戏规则
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1.  **发牌阶段**：使用标准 52 张扑克牌（不含大小王）。每局开始时玩家与 AI 分别获得 **8张手牌**，翻开 1 张作为弃牌堆起点，其余作为摸牌堆。
+2.  **出牌规则**：玩家轮流进行回合。所出的牌必须在 **“花色 (Suit)”** 或 **“点数 (Value)”** 上与弃牌堆最顶部的牌相同。
+3.  **黄金万能“8”点**：数字 **8** 是随时可打出的万能牌。打出后可以指定下回合的主导花色（红桃 ♥、方块 ♦、梅花 ♣、黑桃 ♠）。
+4.  **摸牌与跳过**：
+    *   无牌可出时，必须从摸牌堆摸牌（单回合上限 3 次，若摸到可打出的牌可立即打出）。
+    *   摸满 3 次或摸牌堆空且依旧无牌可打时，必须点击“跳过回合 (Skip)”由对手行动。
+5.  **胜利条件**：最先清空所有手牌的一方获得终极胜利。
+
+---
+
+## 🛠️ 技术栈清单 (Tech Stack)
+
+*   **前端框架**：[React 19](https://react.dev/) (高效状态驱动)
+*   **构建工具**：[Vite 6](https://vite.dev/) (毫秒级热更新、超高构建效率)
+*   **样式与主题**：[Tailwind CSS v4](https://tailwindcss.com/) (极致优雅、极佳的流体自适应设计)
+*   **交互动画**：[motion/react](https://github.com/motiondivision/motion) (前 Framer Motion 现代版，掌控细腻动效)
+*   **音频反馈**：Web Audio API 纯前端频率合成器
+*   **图标组件**：[Lucide React](https://lucide.dev/)
+
+---
+
+## 🚀 本地开发与运行 (Local Run)
+
+如果您想在本地运行或修改本项目，请遵循以下简单步骤：
+
+### 1. 克隆并安装依赖
+```bash
+# 克隆仓库
+git clone <Your-GitHub-Repository-URL>
+cd william-crazy-eights
+
+# 安装所需依赖项
+npm install
+```
+
+### 2. 启动本地开发服务
+```bash
+npm run dev
+```
+打开浏览器访问：`http://localhost:3000` (或控制台提示的相应端口) 即可流畅游玩。
+
+### 3. 构建打包生产环境
+```bash
+npm run build
+```
+
+---
+
+## 🌐 部署至 Vercel (Deploy to Vercel)
+
+本项目已经为 Vercel 部署做好了完美适配。我们配置了 `vercel.json` 规则以确保单页应用 (SPA) 路由重定向顺畅：
+
+1. 登录 [Vercel 官网](https://vercel.com/)。
+2. 点击 **Add New Project**，并导入您的 GitHub 项目仓库。
+3. Vercel 会自动识别出是 Vite 项目，保持默认的构建配置即可：
+   * **Framework Preset**: `Vite` (或 Other)
+   * **Build Command**: `npm run build`
+   * **Output Directory**: `dist`
+4. 点击 **Deploy**，片刻之后即可获得公网可玩的在线纸牌链接！
+
+---
+
+## 🎨 视觉设计规范
+
+*   **经典卡牌配色**：在万能牌选择和手牌展示中，严格遵循“红桃/方块（深玫瑰红）”、“黑桃/梅花（碳黑色）”的真实扑克配色，符合真实玩家直觉。
+*   **墨金主题**：暗灰底色（`slate-900`）搭配古典纸牌桌（`emerald-950`），融合现代科技金字（`amber-500`），彰显 William Pro 版本的尊贵感。
+
+---
+
+*祝您游戏愉快！击败大师级 AI 并把您的辉煌胜率分享到社区吧！*
