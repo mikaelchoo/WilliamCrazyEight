@@ -52,33 +52,26 @@ export const SuitSelectionModal: React.FC<SuitSelectionModalProps> = ({ isOpen, 
               {suits.map((suit) => {
                 const symbol = getSuitSymbol(suit);
                 
-                // Optimized colors for dark background modal:
-                // Red/Rose for Hearts, Amber/Orange for Diamonds,
-                // Light Slate/White for Clubs and Spades to represent "black" suits clearly
-                let colorClass = 'text-slate-200';
-                if (suit === 'H') colorClass = 'text-rose-500';
-                else if (suit === 'D') colorClass = 'text-amber-500';
-                else if (suit === 'C') colorClass = 'text-emerald-400'; // Using beautiful emerald for clubs
-                else if (suit === 'S') colorClass = 'text-sky-400';     // Using beautiful sky-blue for spades
-                
-                const name = getSuitName(suit).split(' ')[0]; // Extract chinese name (e.g. 红心)
+                // Classic card suit colors: Red for Hearts/Diamonds, Black for Clubs/Spades
+                const colorClass = suit === 'H' || suit === 'D' ? 'text-rose-600' : 'text-slate-950';
+                const name = getSuitName(suit).split(' ')[0]; // Extract Chinese name (e.g. 红桃/方块)
 
                 return (
                   <motion.button
                     key={suit}
-                    whileHover={{ scale: 1.05, y: -4 }}
+                    whileHover={{ scale: 1.05, y: -4, boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.4)' }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => handleSelect(suit)}
-                    className="flex flex-col items-center justify-center p-4 rounded-xl bg-slate-800 border-2 border-slate-700 hover:border-amber-500 transition-colors duration-200 group relative overflow-hidden focus:outline-none"
+                    className="flex flex-col items-center justify-center p-5 rounded-xl bg-white border-2 border-slate-200 hover:border-amber-500 hover:bg-slate-50 transition-all duration-200 group relative overflow-hidden focus:outline-none shadow-md"
                     id={`btn-suit-${suit}`}
                   >
-                    {/* Background Glow */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-slate-800 to-slate-700 opacity-20 group-hover:opacity-40 transition-opacity" />
+                    {/* Subtle border shine on hover */}
+                    <div className="absolute inset-0 border border-transparent group-hover:border-amber-400 rounded-xl pointer-events-none" />
 
-                    <span className={`text-5xl mb-2 font-serif select-none ${colorClass}`}>
+                    <span className={`text-6xl mb-1 font-serif select-none ${colorClass} filter drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)]`}>
                       {symbol}
                     </span>
-                    <span className="text-xs font-semibold text-slate-300 group-hover:text-amber-400">
+                    <span className="text-xs font-extrabold text-slate-800 group-hover:text-amber-600 transition-colors">
                       {name}
                     </span>
                   </motion.button>
